@@ -1,36 +1,30 @@
-<!-- Card1 Front -->
-
 <article class="card">
-  <header class="card-header">
-    <h1 class="word">{{Word}}</h1>
-    <span class="pos-badge {{^PoS}}is-empty{{/PoS}}">
-      {{#PoS}}{{PoS}}{{/PoS}}
-      {{^PoS}}&nbsp;{{/PoS}}
-    </span>
-    <a href="https://www.merriam-webster.com/dictionary/{{Word}}" class="search-button" title="Search in Merriam-Webster" target="_blank">
-      <img src="_logo-light.svg" alt="Merriam-Webster" class="logo-light">
-      <img src="_logo-dark.svg" alt="Merriam-Webster" class="logo-dark">
-    </a>
-  </header>
-
-  <section class="pronunciation-audio">
-    {{#IPA}}<span class="pronunciation">/{{IPA}}/</span>{{/IPA}}
-    
-    {{#Audio}}
-    <span class="audio-button" onclick="new Audio('{{Audio}}').play();">
-      <svg width="100%" height="100%" viewBox="0 0 24 24">
-        <path d="M5.25 9v6h4l5 5V4L9.25 9H5.25z M18.75 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-      </svg>
-    </span>
-    {{/Audio}}
+  <section class="hero-card">
+    <div class="hero-top">
+      <header class="card-header">
+        <a href="https://www.merriam-webster.com/dictionary/{{Word}}" class="search-button" title="Search in Merriam-Webster" aria-label="Search in Merriam-Webster" target="_blank">
+          <img src="_logo-light.svg" alt="Merriam-Webster" class="logo-light">
+          <img src="_logo-dark.svg" alt="Merriam-Webster" class="logo-dark">
+        </a>
+        <div class="word-line">
+          <h1 class="word">{{Word}}</h1><span class="word-badges" data-tags="{{Tags}}">{{#PoS}}<span class="pos-badge">{{PoS}}</span>{{/PoS}}</span>
+        </div>
+        {{#Variant}}
+        <div class="variant">{{Variant}}</div>
+        {{/Variant}}
+      </header>
+    </div>
   </section>
 
-  <hr class="divider">
-
   <div class="front-example-wrapper">
-    <section class="examples-section">
+    <div class="section-header">Context</div>
+    <section class="grouped-card examples-card">
       <ul class="examples-list">
-        <li class="example-item front-random-example hidden"></li>
+        <li class="example-sentence">
+          <div class="example-content">
+            <span class="example-text front-random-example-text"></span>
+          </div>
+        </li>
       </ul>
       <div class="front-example-candidates" hidden>
         {{#Example1}}<span class="front-example-candidate">{{Example1}}</span>{{/Example1}}
@@ -42,38 +36,60 @@
 
   <script>
     (function() {
-      const runtime = window.__mwldFrontRuntime || (window.__mwldFrontRuntime = {});
-      const renderToken = (runtime.renderToken || 0) + 1;
-      runtime.renderToken = renderToken;
+      const card = document.querySelector('article.card');
+      if (!card || card.__mwldFrontInitialized) {
+        return;
+      }
 
-      function cleanExampleSentenceForCoca(sentenceHTML) {
-        if (typeof sentenceHTML !== 'string' || !sentenceHTML) return "";
-
-        let cleaned = sentenceHTML;
-        cleaned = cleaned.replace(/\[.*?\]/g, '');
-
-        const equalsIndex = cleaned.indexOf('=');
-        if (equalsIndex !== -1) {
-          cleaned = cleaned.substring(0, equalsIndex);
+      function persistFonts() {
+        if (typeof document.getElementById !== 'function' || document.getElementById('mwld-persistent-fonts')) return;
+        const rules = [];
+        for (const sheet of Array.from(document.styleSheets || [])) {
+          let cssRules;
+          try { cssRules = sheet.cssRules; } catch (_) { continue; }
+          if (!cssRules) continue;
+          for (const rule of Array.from(cssRules)) {
+            if (rule.type === 5) rules.push(rule.cssText);
+          }
         }
-
-        cleaned = cleaned.replace(/\s+/g, ' ');
-        return cleaned.trim();
+        if (!rules.length) return;
+        const style = document.createElement('style');
+        style.id = 'mwld-persistent-fonts';
+        style.textContent = rules.join('');
+        (document.head || document.documentElement).appendChild(style);
       }
 
       function updateSearchButtonUrl() {
-        const searchButton = document.querySelector('a.search-button');
-        const word = document.querySelector('.word')?.textContent?.trim();
-        if (!searchButton || !word) return;
+        const searchButton = card.querySelector('a.search-button');
+        const wordEl = card.querySelector('.word');
+        if (!searchButton || !wordEl) return;
+        const word = wordEl.textContent.trim();
         searchButton.href = `https://www.merriam-webster.com/dictionary/${encodeURIComponent(word)}`;
       }
 
-      function renderRandomExample() {
-        const wrapper = document.querySelector('.front-example-wrapper');
-        if (!wrapper) return;
+      function cleanFrontExample(sentenceHTML) {
+        if (typeof sentenceHTML !== 'string' || !sentenceHTML) return '';
+        let cleaned = sentenceHTML.replace(/\[[^\]]*\]/g, '');
+        const eqIdx = cleaned.indexOf(' = ');
+        if (eqIdx !== -1) {
+          cleaned = cleaned.substring(0, eqIdx);
+        }
+        cleaned = cleaned.replace(/\([^)]*\)/g, match =>
+          match.replace(/<(i|b)(\s[^>]*)?>([^<]*)<\/\1>/g, (m, tag, attrs, inner) => {
+            if (attrs && attrs.includes('class=')) {
+              return m.replace(/class="([^"]*)"/, 'class="$1 in-brackets"');
+            }
+            return `<${tag}${attrs || ''} class="in-brackets">${inner}</${tag}>`;
+          })
+        );
+        return cleaned.replace(/\s{2,}/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
+      }
 
+      function renderRandomExample() {
+        const wrapper = card.querySelector('.front-example-wrapper');
+        if (!wrapper) return;
         const candidates = Array.from(wrapper.querySelectorAll('.front-example-candidate'))
-          .map(node => node.innerHTML)
+          .map(node => cleanFrontExample(node.innerHTML))
           .filter(Boolean);
 
         if (!candidates.length) {
@@ -81,64 +97,40 @@
           return;
         }
 
-        const target = wrapper.querySelector('.front-random-example');
-        if (!target) return;
-
+        const target = wrapper.querySelector('.front-random-example-text');
         const selectedIndex = Date.now() % candidates.length;
         target.innerHTML = candidates[selectedIndex];
-        target.classList.remove('hidden');
       }
 
-      function processExamples() {
-        const exampleItems = document.querySelectorAll('article.card .examples-section .example-item');
-        exampleItems.forEach(item => {
-          if (item.dataset.processed === 'true') return;
-
-          if (item.innerHTML) {
-            const originalHTML = item.innerHTML;
-            const cleanedHTML = cleanExampleSentenceForCoca(originalHTML);
-            if (originalHTML !== cleanedHTML) {
-              item.innerHTML = cleanedHTML;
-            }
-          }
-
-          const html = item.innerHTML;
-          const updatedHTML = html.replace(/(\([^)]*\)|\[[^\]]*\])/g, (match) => {
-            return match.replace(/<(i|b)(\s[^>]*)?>([^<]*)<\/(i|b)>/g, (tagMatch, tag1, attrs, content, tag2) => {
-              const hasClass = attrs && attrs.includes('class=');
-              if (hasClass) {
-                return tagMatch.replace(/class="([^"]*)"/, 'class="$1 in-brackets"');
-              }
-              const attributePart = attrs || '';
-              return `<${tag1}${attributePart} class="in-brackets">${content}</${tag2}>`;
-            });
-          });
-          if (html !== updatedHTML) {
-            item.innerHTML = updatedHTML;
-          }
-          item.classList.add('processed');
-          item.dataset.processed = 'true';
-        });
-
-      }
-
-      function initializeFront() {
-        if (runtime.renderToken !== renderToken || runtime.initializedToken === renderToken) {
-          return;
+      function renderPriorityBadge() {
+        const badges = card.querySelector('.word-badges');
+        if (!badges || badges.querySelector('.priority-badge')) return;
+        const style = typeof getComputedStyle === 'function' ? getComputedStyle(card) : null;
+        const rawCfg = (style ? style.getPropertyValue('--cfg-show-priority') : '').replace(/^['"‘’“”]|['"‘’“”]$/g, '').trim().toLowerCase();
+        if (rawCfg === 'false') return;
+        const tags = (badges.dataset.tags || '').split(/\s+/);
+        let level = '';
+        for (const t of tags) {
+          const low = t.toLowerCase();
+          if (low === 'core' || low.endsWith('::core')) { level = 'core'; break; }
+          if (low === 'extend' || low.endsWith('::extend')) { level = 'extend'; break; }
+          if (low === 'rare' || low.endsWith('::rare')) { level = 'rare'; break; }
         }
-
-        updateSearchButtonUrl();
-        renderRandomExample();
-        processExamples();
-        runtime.initializedToken = renderToken;
+        if (!level) return;
+        const span = document.createElement('span');
+        span.className = `priority-badge priority-${level}`;
+        span.textContent = level;
+        badges.insertBefore(span, badges.firstChild);
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initializeFront, { once: true });
-      } else {
-        initializeFront();
+      card.__mwldFrontInitialized = true;
+      if (window.__mwldBackRuntime?.cancelPlayback) {
+        window.__mwldBackRuntime.cancelPlayback();
       }
+      persistFonts();
+      renderPriorityBadge();
+      updateSearchButtonUrl();
+      renderRandomExample();
     })();
   </script>
-
 </article>

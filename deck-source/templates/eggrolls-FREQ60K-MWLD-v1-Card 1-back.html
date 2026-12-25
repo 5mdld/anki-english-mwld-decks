@@ -1,342 +1,808 @@
-<!-- Card1 Back -->
-
 <article class="card">
-  <header class="card-header">
-    <h1 class="word">{{Word}}</h1>
-    <span class="pos-badge {{^PoS}}is-empty{{/PoS}}">
-      {{#PoS}}{{PoS}}{{/PoS}}
-      {{^PoS}}&nbsp;{{/PoS}}
-    </span>
-    <a href="https://www.merriam-webster.com/dictionary/{{Word}}" class="search-button" title="Search in Merriam-Webster" target="_blank">
-      <img src="_logo-light.svg" alt="Merriam-Webster" class="logo-light">
-      <img src="_logo-dark.svg" alt="Merriam-Webster" class="logo-dark">
-    </a>
-  </header>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="mwld-speaker" viewBox="1 0 23 24">
+      <path d="M11.8 4.6a1 1 0 0 1 1.7.7v13.4a1 1 0 0 1-1.7.7L7.4 15H4.5A1.5 1.5 0 0 1 3 13.5v-3A1.5 1.5 0 0 1 4.5 9h2.9l4.4-4.4Zm5.2 4.3a1 1 0 0 1 1.4 0 4.5 4.5 0 0 1 0 6.2 1 1 0 1 1-1.4-1.4 2.5 2.5 0 0 0 0-3.4 1 1 0 0 1 0-1.4Zm2.6-2.5a1 1 0 0 1 1.4 0 8 8 0 0 1 0 11.2 1 1 0 1 1-1.4-1.4 6 6 0 0 0 0-8.4 1 1 0 0 1 0-1.4Z"/>
+    </symbol>
+    <symbol id="mwld-speaker-ai" viewBox="1 0 23 24">
+      <path d="M11.8 4.6a1 1 0 0 1 1.7.7v13.4a1 1 0 0 1-1.7.7L7.4 15H4.5A1.5 1.5 0 0 1 3 13.5v-3A1.5 1.5 0 0 1 4.5 9h2.9l4.4-4.4Zm7.2 2.4c.6 3.2 1.6 4.4 4.4 5-2.8.6-3.8 1.8-4.4 5-.6-3.2-1.6-4.4-4.4-5 2.8-.6 3.8-1.8 4.4-5Z"/>
+    </symbol>
+  </svg>
 
-  <section class="pronunciation-audio">
-    {{#IPA}}<span class="pronunciation">/{{IPA}}/</span>{{/IPA}}
-    
-    {{#Audio}}
-    <span class="audio-button" onclick="new Audio('{{Audio}}').play();">
-      <svg width="100%" height="100%" viewBox="0 0 24 24">
-        <path d="M5.25 9v6h4l5 5V4L9.25 9H5.25z M18.75 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-      </svg>
-    </span>
-    {{/Audio}}
+  <section class="hero-card">
+    <div class="hero-top">
+      <header class="card-header">
+        <a href="https://www.merriam-webster.com/dictionary/{{Word}}" class="search-button" title="Search in Merriam-Webster" aria-label="Search in Merriam-Webster" target="_blank">
+          <img src="_logo-light.svg" alt="Merriam-Webster" class="logo-light">
+          <img src="_logo-dark.svg" alt="Merriam-Webster" class="logo-dark">
+        </a>
+        <div class="word-line">
+          <h1 class="word">{{Word}}</h1><span class="word-badges" data-tags="{{Tags}}">{{#PoS}}<span class="pos-badge">{{PoS}}</span>{{/PoS}}</span>
+        </div>
+        {{#Variant}}
+        <div class="variant">{{Variant}}</div>
+        {{/Variant}}
+      </header>
+    </div>
 
-    <button id="translateBtn" type="button" class="translate-button" title="Click to translate">
-      <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.913 17H20.087M12.913 17L11 21M12.913 17L15.7783 11.009C16.0092 10.5263 16.1246 10.2849 16.2826 10.2086C16.4199 10.1423 16.5801 10.1423 16.7174 10.2086C16.8754 10.2849 16.9908 10.5263 17.2217 11.009L20.087 17M20.087 17L22 21M2 5H8M8 5H11.5M8 5V3M11.5 5H14M11.5 5C11.0039 7.95729 9.85259 10.6362 8.16555 12.8844M10 14C9.38747 13.7248 8.76265 13.3421 8.16555 12.8844M8.16555 12.8844C6.81302 11.8478 5.60276 10.4266 5 9M8.16555 12.8844C6.56086 15.0229 4.47143 16.7718 2 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-  </section>
-
-  {{#Label}}
-  <div class="headword-info-tags">
-    <span class="grammar">{{Label}}</span>
-  </div>
-  {{/Label}}
-
-  <hr class="divider">
-
-  <section class="definition-section">
-    <div class="definition-content" data-translation="{{DefinitionTR}}">{{Definition}}</div>
-  </section>
-
-  <hr class="divider">
-
-  <section class="examples-section">
-    <ul class="examples-list">
-      {{#Example1}}
-      <li class="example-sentence" data-translation="{{ExampleTR1}}">
-        <div class="example-row">
-          <div class="example-content">
-            <span class="example-text">{{Example1}}</span>
-          </div>
-          <div class="example-audio">
-            <a class="tts-button audio-button soundLink">
-              <svg width="100%" height="100%" viewBox="0 0 24 24">
-                <path d="M5.25 9v6h4l5 5V4L9.25 9H5.25z M18.75 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-              </svg>
-            </a>
+    <div class="pronunciation-wrapper">
+      <div class="hairline-divider" aria-hidden="true"></div>
+      <section class="pronunciation-audio">
+        <div class="pronunciation-list">
+          <div class="pronunciation-group" data-pronunciation="am">
+            {{#Audio}}
+            <button type="button" class="audio-button audio-button-am" data-audio-target="headword-am" aria-label="Play pronunciation">
+              <svg viewBox="1 0 23 24" fill="currentColor" aria-hidden="true" focusable="false"><use href="#mwld-speaker"></use></svg>
+            </button>
+            <span class="audio-source" data-audio-id="headword-am" data-audio-url="{{Audio}}"></span>
+            {{/Audio}}
+            {{#IPA}}
+            <span class="pronunciation"><span class="phonetics-label">AmE</span><span class="phonetics">/{{IPA}}/</span></span>
+            {{/IPA}}
           </div>
         </div>
-      </li>
-      {{/Example1}}
 
-      {{#Example2}}
-      <li class="example-sentence" data-translation="{{ExampleTR2}}">
-        <div class="example-row">
-          <div class="example-content">
-            <span class="example-text">{{Example2}}</span>
-          </div>
-          <div class="example-audio">
-            <a class="tts-button audio-button soundLink">
-              <svg width="100%" height="100%" viewBox="0 0 24 24">
-                <path d="M5.25 9v6h4l5 5V4L9.25 9H5.25z M18.75 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </li>
-      {{/Example2}}
-
-      {{#Example3}}
-      <li class="example-sentence" data-translation="{{ExampleTR3}}">
-        <div class="example-row">
-          <div class="example-content">
-            <span class="example-text">{{Example3}}</span>
-          </div>
-          <div class="example-audio">
-            <a class="tts-button audio-button soundLink">
-              <svg width="100%" height="100%" viewBox="0 0 24 24">
-                <path d="M5.25 9v6h4l5 5V4L9.25 9H5.25z M18.75 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </li>
-      {{/Example3}}
-    </ul>
+        <button id="translateBtn" class="translate-button" type="button" aria-pressed="false" aria-label="Show all translations" title="Reveal all translations" hidden>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M12.913 17H20.087M12.913 17L11 21M12.913 17L15.7783 11.009C16.0092 10.5263 16.1246 10.2849 16.2826 10.2086C16.4199 10.1423 16.5801 10.1423 16.7174 10.2086C16.8754 10.2849 16.9908 10.5263 17.2217 11.009L20.087 17M20.087 17L22 21M2 5H8M8 5H11.5M8 5V3M11.5 5H14M11.5 5C11.0039 7.95729 9.85259 10.6362 8.16555 12.8844M10 14C9.38747 13.7248 8.76265 13.3421 8.16555 12.8844M8.16555 12.8844C6.81302 11.8478 5.60276 10.4266 5 9M8.16555 12.8844C6.56086 15.0229 4.47143 16.7718 2 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </section>
+    </div>
   </section>
 
-  <div class="translation-hint" hidden>Press L to show or hide translations.</div>
+  <section class="section-block definition-section">
+    <div class="section-header">Definition</div>
+    <div class="grouped-card definition-card">
+      <div class="definition-meta-source" hidden>
+        {{#Grammar}}<span class="raw-grammar">{{Grammar}}</span>{{/Grammar}}
+        {{#Labels}}<span class="raw-labels">{{Labels}}</span>{{/Labels}}
+        {{#UsageNote}}<span class="raw-usage">{{UsageNote}}</span>{{/UsageNote}}
+      </div>
+      <div class="definition-info-tags"></div>
+      <div class="definition-notes"></div>
+      <div class="definition-content">{{Definition}}</div>
+      <div class="translation-container blurred tappable" role="button" tabindex="0" aria-expanded="false">
+        {{#DefinitionTR}}<div class="translation translation-cn" lang="zh-Hans"><span class="translation-body"><span class="translation-text">{{DefinitionTR}}</span></span></div>{{/DefinitionTR}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block examples-section">
+    <div class="section-header">Examples</div>
+    <div class="grouped-card examples-card">
+      <ul class="examples-list">
+        {{#Example1}}
+        <li class="example-sentence">
+          <div class="example-row">
+            <div class="example-content">
+              <span class="example-text">{{Example1}}</span>
+            </div>
+            <div class="example-audio"></div>
+          </div>
+          <div class="translation-container blurred tappable" role="button" tabindex="0" aria-expanded="false">
+            {{#ExampleTR1}}<div class="translation translation-cn" lang="zh-Hans"><span class="translation-body"><span class="translation-text">{{ExampleTR1}}</span></span></div>{{/ExampleTR1}}
+          </div>
+        </li>
+        {{/Example1}}
+
+        {{#Example2}}
+        <li class="example-sentence">
+          <div class="example-row">
+            <div class="example-content">
+              <span class="example-text">{{Example2}}</span>
+            </div>
+            <div class="example-audio"></div>
+          </div>
+          <div class="translation-container blurred tappable" role="button" tabindex="0" aria-expanded="false">
+            {{#ExampleTR2}}<div class="translation translation-cn" lang="zh-Hans"><span class="translation-body"><span class="translation-text">{{ExampleTR2}}</span></span></div>{{/ExampleTR2}}
+          </div>
+        </li>
+        {{/Example2}}
+
+        {{#Example3}}
+        <li class="example-sentence">
+          <div class="example-row">
+            <div class="example-content">
+              <span class="example-text">{{Example3}}</span>
+            </div>
+            <div class="example-audio"></div>
+          </div>
+          <div class="translation-container blurred tappable" role="button" tabindex="0" aria-expanded="false">
+            {{#ExampleTR3}}<div class="translation translation-cn" lang="zh-Hans"><span class="translation-body"><span class="translation-text">{{ExampleTR3}}</span></span></div>{{/ExampleTR3}}
+          </div>
+        </li>
+        {{/Example3}}
+      </ul>
+      <div class="more-examples-source" hidden>
+        {{#ExampleMore}}<div class="more-examples-en">{{ExampleMore}}</div>{{/ExampleMore}}
+        {{#ExampleTRMore}}<div class="more-examples-tr">{{ExampleTRMore}}</div>{{/ExampleTRMore}}
+      </div>
+    </div>
+  </section>
 </article>
 
-  <script>
-  function autoPlayHeadwordAudio() {
-    var audioUrl = `{{text:Audio}}`;
-    if (audioUrl) {
-      var audio = new Audio(audioUrl);
-      audio.play().catch(() => {});
-    }
-  }
-
-  function setExampleTTS() {
-    const ttsConfig = {
-      domain: [
-        'https://ms-ra-forwarder-for-ifreetime-five-steel.vercel.app/',
-      ],
-      params: { speed: -4 }
-    };
-
-    const getVoice = () => {
-      const voices = [
-        'en-US-AriaNeural','en-US-EmmaNeural','en-US-JennyNeural',
-        'en-US-ChristopherNeural','en-US-EricNeural','en-US-GuyNeural',
-        'en-US-MichelleNeural','en-US-SteffanNeural'
-      ];
-      return voices[Date.now() % voices.length];
-    };
-
-    const getExampleText = el => {
-      if (!el) return '';
-      let text = el.textContent || el.innerText || '';
-      text = text.replace(/\[.*?\]/g, '');
-      const idx = text.indexOf('=');
-      if (idx !== -1) text = text.substring(0, idx);
-      return text.replace(/\s+/g, ' ').trim();
-    };
-
-    document.querySelectorAll('.example-sentence').forEach(sentence => {
-      const exampleItem = sentence.querySelector('.example-text');
-      const audioContainer = sentence.querySelector('.example-audio');
-      const ttsButton = audioContainer.querySelector('.tts-button');
-      if (!exampleItem || !audioContainer || !ttsButton) return;
-      if (audioContainer.querySelector('audio') || ttsButton.dataset.initialized) return;
-
-      const text = getExampleText(exampleItem);
-      if (!text) return;
-
-      const qs = new URLSearchParams({
-        ...ttsConfig.params,
-        text, voiceName: getVoice()
-      });
-
-      const audio = document.createElement('audio');
-      audio.preload = 'none';
-      ttsConfig.domain.forEach(url => {
-        const src = document.createElement('source');
-        src.src = `${url}api/aiyue?${qs}`;
-        src.type = 'audio/mpeg';
-        audio.appendChild(src);
-      });
-      audioContainer.appendChild(audio);
-
-      ttsButton.addEventListener('click', e => {
-        e.preventDefault();
-        document.querySelectorAll('article.card audio').forEach(a => a !== audio && !a.paused && a.pause());
-        audio.currentTime = 0;
-        audio.play();
-      });
-      ttsButton.dataset.initialized = 'true';
-    });
-  }
-
-  function setTranslateButtonState(btn, isTranslated) {
-    if (!btn) return;
-    btn.setAttribute('aria-pressed', String(isTranslated));
-    btn.setAttribute('aria-label', 'Toggle translation');
-    btn.title = isTranslated ? 'Hide translation (L)' : 'Show translation (L)';
-  }
-
-  function initializeTranslateButton(btn) {
-    if (btn.dataset.translationInitialized === 'true') return;
-    btn.dataset.translationInitialized = 'true';
-    btn.addEventListener('click', translateContent);
-
-    document.removeEventListener('keydown', window.__mwldTranslationKeydown);
-    window.__mwldTranslationKeydown = event => {
-      if (!btn.isConnected || (event.key !== 'l' && event.key !== 'L') ||
-          event.defaultPrevented || event.repeat || event.isComposing ||
-          event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.target instanceof Element &&
-          (event.target.isContentEditable || event.target.closest('input, textarea, select'))) return;
-      event.preventDefault();
-      event.stopPropagation();
-      btn.click();
-    };
-    document.addEventListener('keydown', window.__mwldTranslationKeydown);
-
-    let tapStart = null;
-    const isSameTap = touch => touch && tapStart &&
-      touch.identifier === tapStart.identifier &&
-      Math.hypot(touch.clientX - tapStart.clientX, touch.clientY - tapStart.clientY) <= 10;
-
-    btn.addEventListener('touchstart', event => {
-      tapStart = event.touches.length === 1 ? event.touches[0] : null;
-    }, { passive: true });
-
-    btn.addEventListener('touchmove', event => {
-      if (event.touches.length !== 1 || !isSameTap(event.touches[0])) {
-        tapStart = null;
-      }
-    }, { passive: true });
-
-    btn.addEventListener('touchcancel', () => {
-      tapStart = null;
-    }, { passive: true });
-
-    btn.addEventListener('touchend', event => {
-      const touch = event.changedTouches[0];
-      const isTap = event.touches.length === 0 && event.changedTouches.length === 1 && isSameTap(touch);
-      tapStart = null;
-      if (!isTap || !event.cancelable || !btn.contains(document.elementFromPoint(touch.clientX, touch.clientY))) return;
-      event.preventDefault();
-      btn.click();
-    }, { passive: false });
-  }
-
-  function translateContent() {
-    const btn = document.getElementById('translateBtn');
+<script>
+  (function() {
     const card = document.querySelector('article.card');
-    const defContent = card?.querySelector('.definition-content');
-    const exampleLis = card?.querySelectorAll('.example-sentence');
-    if (!btn || !card || !defContent || !exampleLis) return;
-
-    const existingTranslations = card.querySelectorAll('.translation-container');
-    if (existingTranslations.length > 0) {
-      existingTranslations.forEach(node => node.remove());
-      setTranslateButtonState(btn, false);
+    if (!card || card.__mwldBackInitialized) {
       return;
     }
+    card.__mwldBackInitialized = true;
 
-    const defCN = defContent.dataset.translation?.trim();
-    if (defCN && !defContent.nextElementSibling?.classList.contains('translation-container')) {
-      defContent.insertAdjacentHTML(
-        'afterend',
-        `<div class="translation-container">
-           <div class="translation translation-definition" lang="zh-Hans">
-             <span class="translation-body">${defCN}</span>
-           </div>
-         </div>`
-      );
+    function readConfig() {
+      const style = typeof getComputedStyle === 'function' ? getComputedStyle(card) : null;
+      const raw = name => (style ? style.getPropertyValue(name) : '').trim();
+      const unquote = value => value.replace(/^['"‘’“”]|['"‘’“”]$/g, '').trim();
+      const bool = (name, fallback) => {
+        const value = unquote(raw(name)).toLowerCase();
+        return value === 'true' ? true : value === 'false' ? false : fallback;
+      };
+      const shortcut = (name, fallback) => {
+        const value = raw(name);
+        if (!value) return fallback;
+        const clean = unquote(value);
+        if (!clean || /^(?:false|none)$/i.test(clean)) return false;
+        return clean;
+      };
+      return {
+        showPronunciation: bool('--cfg-show-pronunciation', true),
+        enableExampleTTS: bool('--cfg-example-tts', true),
+        forceHeadwordAutoplay: bool('--cfg-headword-autoplay', true),
+        showChinese: bool('--cfg-show-chinese', false),
+        showTranslationsInitially: bool('--cfg-translations-visible', false),
+        showPriorityBadge: bool('--cfg-show-priority', true),
+        showMoreExamples: bool('--cfg-show-more-examples', true),
+        expandMoreExamplesInitially: bool('--cfg-expand-more-examples', false),
+        translationShortcut: shortcut('--cfg-translation-shortcut', 'L'),
+      };
     }
 
-    exampleLis.forEach(li => {
-      const exCN = li.dataset.translation?.trim();
-      if (exCN && !li.querySelector('.translation-container')) {
-        li.insertAdjacentHTML(
-          'beforeend',
-          `<div class="translation-container">
-             <div class="translation translation-example" lang="zh-Hans">
-               <span class="translation-body">${exCN}</span>
-             </div>
-           </div>`
-        );
+    const CONFIG = readConfig();
+
+    const AI_SPEAKER_SVG = '<svg viewBox="1 0 23 24" fill="currentColor" aria-hidden="true" focusable="false"><use href="#mwld-speaker-ai"></use></svg>';
+    const CHEVRON_SVG = '<svg class="more-examples-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 7.75 10 12.25l4.5-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    let autoplayHandled = false;
+    let autoplayPending = false;
+    let playbackRequestId = 0;
+    let activeAudio = null;
+    let activeTtsSource = null;
+    let cancelPendingPlayback = null;
+    const TTS_TIMEOUT_MS = 4000;
+    const TTS_RETRY_DELAY_MS = 300;
+    const TTS_MAX_ATTEMPTS = 2;
+
+    const runtime = window.__mwldBackRuntime || (window.__mwldBackRuntime = {});
+    if (runtime.cancelPlayback) runtime.cancelPlayback();
+    runtime.playbackObserver?.disconnect();
+    runtime.cancelPlayback = () => {
+      playbackRequestId++;
+      cancelPendingPlayback?.();
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio = null;
       }
-    });
-
-    setTranslateButtonState(btn, true);
-  }
-
-  function markTagsInBrackets() {
-    const exampleItems = document.querySelectorAll('article.card .examples-section .example-sentence .example-text');
-    const markTagsInSegment = (segmentHTML) => {
-      return segmentHTML.replace(/<(i|b)(\s[^>]*)?>([^<]*)<\/(i|b)>/g, (tagMatch, tag1, attrs, content, tag2) => {
-        const hasClass = attrs && attrs.includes('class=');
-        if (hasClass) {
-          return tagMatch.replace(/class="([^"]*)"/, 'class="$1 in-brackets"');
-        }
-        const attributePart = attrs || '';
-        return `<${tag1}${attributePart} class="in-brackets">${content}</${tag2}>`;
-      });
+      activeTtsSource?.__mwldSetTtsState('idle');
+      activeTtsSource = null;
     };
-
-    exampleItems.forEach(item => {
-      if (item.dataset.bracketsProcessed === 'true') return;
-
-      const html = item.innerHTML;
-      let updatedHTML = html.replace(/\[[^\]]*\]/g, (match) => {
-        return `<span class="example-bracket">${markTagsInSegment(match)}</span>`;
-      });
-      updatedHTML = updatedHTML.replace(/\([^)]*\)/g, (match) => {
-        return markTagsInSegment(match);
-      });
-      
-      if (html !== updatedHTML) {
-        item.innerHTML = updatedHTML;
+    const cancelPlayback = runtime.cancelPlayback;
+    const playbackObserver = new MutationObserver(() => {
+      if (!card.isConnected) {
+        cancelPlayback();
+        if (runtime.keydownHandler) {
+          document.removeEventListener('keydown', runtime.keydownHandler);
+          runtime.keydownHandler = null;
+        }
+        playbackObserver.disconnect();
       }
-      
-      item.classList.add('processed');
-      item.dataset.bracketsProcessed = 'true';
     });
-  }
+    playbackObserver.observe(document.documentElement, { childList: true, subtree: true });
+    runtime.playbackObserver = playbackObserver;
 
-  function markDefinitionBrackets() {
-    const defContent = document.querySelector('article.card .definition-content');
-    if (!defContent || defContent.dataset.bracketsProcessed === 'true') return;
+    const translateButton = card.querySelector('#translateBtn');
+    const translations = [];
 
-    const html = defContent.innerHTML;
-    const updatedHTML = html.replace(/\[[^\]]*\]/g, (match) => {
-      return `<span class="definition-bracket">${match}</span>`;
-    });
-
-    if (html !== updatedHTML) {
-      defContent.innerHTML = updatedHTML;
+    function getTranslationShortcut() {
+      if (typeof CONFIG.translationShortcut !== 'string') return '';
+      const trimmed = CONFIG.translationShortcut.trim();
+      return trimmed.length === 1 ? trimmed : '';
     }
 
-    defContent.dataset.bracketsProcessed = 'true';
-  }
-
-  function initializePage() {
-    setExampleTTS();
-    markTagsInBrackets();
-    markDefinitionBrackets();
-    autoPlayHeadwordAudio();
-    const btn = document.getElementById('translateBtn');
-    if (btn) {
-      const card = btn.closest('article.card');
-      card.querySelector('.translation-hint').hidden =
-        !Array.from(card.querySelectorAll('[data-translation]')).some(el => el.dataset.translation.trim());
-      setTranslateButtonState(btn, !!document.querySelector('article.card .translation-container'));
-      initializeTranslateButton(btn);
+    function persistFonts() {
+      if (typeof document.getElementById !== 'function' || document.getElementById('mwld-persistent-fonts')) return;
+      const rules = [];
+      for (const sheet of Array.from(document.styleSheets || [])) {
+        let cssRules;
+        try { cssRules = sheet.cssRules; } catch (_) { continue; }
+        if (!cssRules) continue;
+        for (const rule of Array.from(cssRules)) {
+          if (rule.type === 5) rules.push(rule.cssText);
+        }
+      }
+      if (!rules.length) return;
+      const style = document.createElement('style');
+      style.id = 'mwld-persistent-fonts';
+      style.textContent = rules.join('');
+      (document.head || document.documentElement).appendChild(style);
     }
-  }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializePage);
-  } else { 
-    initializePage();
-  }
+    function renderPriorityBadge() {
+      if (!CONFIG.showPriorityBadge) return;
+      const badges = card.querySelector('.word-badges');
+      if (!badges || badges.querySelector('.priority-badge')) return;
+      const tags = (badges.dataset.tags || '').split(/\s+/);
+      let level = '';
+      for (const t of tags) {
+        const low = t.toLowerCase();
+        if (low === 'core' || low.endsWith('::core')) { level = 'core'; break; }
+        if (low === 'extend' || low.endsWith('::extend')) { level = 'extend'; break; }
+        if (low === 'rare' || low.endsWith('::rare')) { level = 'rare'; break; }
+      }
+      if (!level) return;
+      const span = document.createElement('span');
+      span.className = `priority-badge priority-${level}`;
+      span.textContent = level;
+      badges.insertBefore(span, badges.firstChild);
+    }
+
+    function updateSearchButtonUrl() {
+      const searchButton = card.querySelector('a.search-button');
+      const wordEl = card.querySelector('.word');
+      if (!searchButton || !wordEl) return;
+      const word = wordEl.textContent.trim();
+      searchButton.href = `https://www.merriam-webster.com/dictionary/${encodeURIComponent(word)}`;
+    }
+
+    function initializeDefinitionMeta() {
+      const src = card.querySelector('.definition-meta-source');
+      const tagsBox = card.querySelector('.definition-info-tags');
+      const notesBox = card.querySelector('.definition-notes');
+      if (!src || !tagsBox || !notesBox) return;
+
+      const addPills = (selector, className, allowHtml) => {
+        const el = src.querySelector(selector);
+        if (!el) return;
+        const raw = allowHtml ? el.innerHTML : el.textContent;
+        raw.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean).forEach(part => {
+          const pill = document.createElement('span');
+          pill.className = className;
+          if (allowHtml) pill.innerHTML = part;
+          else pill.textContent = part;
+          (allowHtml ? notesBox : tagsBox).appendChild(pill);
+        });
+      };
+
+      addPills('.raw-grammar', 'def-gramma', false);
+      addPills('.raw-labels', 'def-labels', false);
+      addPills('.raw-usage', 'def-usage-note', true);
+      src.remove();
+    }
+
+    function formatExampleItem(sentenceEl) {
+      const textEl = sentenceEl.querySelector('.example-text');
+      const contentEl = sentenceEl.querySelector('.example-content');
+      if (!textEl || !contentEl || textEl.dataset.formatted === 'true') return;
+
+      let html = textEl.innerHTML.trim();
+      const leadMatch = html.match(/^\[([^\]]+)\]\s+(.+)$/s);
+      if (leadMatch && !leadMatch[1].startsWith('=')) {
+        const note = document.createElement('span');
+        note.className = 'example-note';
+        note.innerHTML = leadMatch[1].trim();
+        contentEl.insertBefore(note, textEl);
+        html = leadMatch[2].trim();
+      }
+
+      const markInBrackets = segment =>
+        segment.replace(/<(i|b)(\s[^>]*)?>([^<]*)<\/\1>/g, (m, tag, attrs, inner) => {
+          if (attrs && attrs.includes('class=')) {
+            return m.replace(/class="([^"]*)"/, 'class="$1 in-brackets"');
+          }
+          return `<${tag}${attrs || ''} class="in-brackets">${inner}</${tag}>`;
+        });
+
+      html = html.replace(/\[[^\]]*\]/g, m => `<span class="example-bracket">${markInBrackets(m)}</span>`);
+      html = html.replace(/\([^)]*\)/g, m => markInBrackets(m));
+      textEl.innerHTML = html;
+      textEl.dataset.formatted = 'true';
+    }
+
+    function initializeMoreExamples() {
+      const source = card.querySelector('.more-examples-source');
+      const examplesCard = card.querySelector('.examples-card');
+      if (!source || !examplesCard) return;
+
+      const enEl = source.querySelector('.more-examples-en');
+      const trEl = source.querySelector('.more-examples-tr');
+      const enParts = enEl ? enEl.innerHTML.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean) : [];
+      const trParts = trEl ? trEl.innerHTML.split(/<br\s*\/?>/i).map(s => s.trim()) : [];
+      source.remove();
+
+      if (!CONFIG.showMoreExamples || !enParts.length) return;
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'more-examples-toggle';
+      toggle.setAttribute('aria-expanded', String(Boolean(CONFIG.expandMoreExamplesInitially)));
+      const labelSpan = document.createElement('span');
+      const updateToggleLabel = expanded => {
+        labelSpan.textContent = expanded
+          ? `Hide More Examples (${enParts.length})`
+          : `More Examples (${enParts.length})`;
+      };
+      updateToggleLabel(Boolean(CONFIG.expandMoreExamplesInitially));
+      toggle.append(labelSpan);
+      toggle.insertAdjacentHTML('beforeend', CHEVRON_SVG);
+
+      const moreList = document.createElement('ul');
+      moreList.className = 'more-examples-list';
+      moreList.hidden = !CONFIG.expandMoreExamplesInitially;
+
+      enParts.forEach((enHtml, idx) => {
+        const li = document.createElement('li');
+        li.className = 'example-sentence more-example-item';
+
+        const row = document.createElement('div');
+        row.className = 'example-row';
+
+        const content = document.createElement('div');
+        content.className = 'example-content';
+        const textSpan = document.createElement('span');
+        textSpan.className = 'example-text';
+        textSpan.innerHTML = enHtml;
+        content.appendChild(textSpan);
+
+        const audioDiv = document.createElement('div');
+        audioDiv.className = 'example-audio';
+        row.append(content, audioDiv);
+        li.appendChild(row);
+
+        const trHtml = (trParts[idx] || '').trim();
+        if (trHtml) {
+          const trContainer = document.createElement('div');
+          trContainer.className = 'translation-container blurred tappable';
+          trContainer.setAttribute('role', 'button');
+          trContainer.setAttribute('tabindex', '0');
+          trContainer.setAttribute('aria-expanded', 'false');
+          const trRow = document.createElement('div');
+          trRow.className = 'translation translation-cn';
+          trRow.setAttribute('lang', 'zh-Hans');
+          const trBody = document.createElement('span');
+          trBody.className = 'translation-body';
+          const trText = document.createElement('span');
+          trText.className = 'translation-text';
+          trText.innerHTML = trHtml;
+          trBody.appendChild(trText);
+          trRow.appendChild(trBody);
+          trContainer.appendChild(trRow);
+          li.appendChild(trContainer);
+        }
+
+        moreList.appendChild(li);
+      });
+
+      toggle.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const expanded = moreList.hidden;
+        moreList.hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        updateToggleLabel(expanded);
+      });
+
+      examplesCard.append(toggle, moreList);
+    }
+
+    function removeEmptyContainers() {
+      card.querySelectorAll('.pronunciation-group').forEach(group => {
+        if (!group.querySelector('.pronunciation, .audio-button')) group.remove();
+      });
+
+      const examplesSection = card.querySelector('.examples-section');
+      if (examplesSection && !examplesSection.querySelector('.example-sentence')) {
+        examplesSection.remove();
+      }
+    }
+
+    function syncTranslateUiState() {
+      const hasBlurredTranslation = translations.some(container => container.classList.contains('blurred'));
+      const allRevealed = translations.length > 0 && !hasBlurredTranslation;
+
+      translations.forEach(container => {
+        container.setAttribute('aria-expanded', String(!container.classList.contains('blurred')));
+      });
+      if (translateButton) {
+        const shortcut = getTranslationShortcut();
+        const suffix = shortcut ? ` (${shortcut.toUpperCase()})` : '';
+        translateButton.setAttribute('aria-pressed', String(allRevealed));
+        translateButton.title = (allRevealed ? 'Hide all translations' : 'Reveal all translations') + suffix;
+      }
+    }
+
+    function initializeTranslations() {
+      card.querySelectorAll('.translation-container').forEach(container => {
+        if (!CONFIG.showChinese) {
+          container.querySelectorAll('.translation-cn').forEach(node => node.remove());
+        }
+
+        if (!container.querySelector('.translation')) {
+          container.remove();
+          return;
+        }
+
+        translations.push(container);
+        container.classList.toggle('blurred', !CONFIG.showTranslationsInitially);
+
+        const toggleContainer = event => {
+          if (event.type === 'click') {
+            if (event.detail > 0 && document.activeElement === container) {
+              container.blur();
+            }
+            if (window.getSelection?.()?.toString()) {
+              return;
+            }
+          }
+          event.preventDefault();
+          event.stopPropagation();
+          container.classList.toggle('blurred');
+          syncTranslateUiState();
+        };
+
+        container.addEventListener('mousedown', event => {
+          if (window.matchMedia?.('(hover: hover)').matches &&
+              (container.classList.contains('blurred') || event.detail > 1)) {
+            event.preventDefault();
+          }
+        });
+        container.addEventListener('click', toggleContainer);
+        container.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            toggleContainer(event);
+          }
+        });
+      });
+
+      if (translateButton) translateButton.hidden = translations.length === 0;
+    }
+
+    function toggleAllTranslations(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const shouldBlur = !translations.some(container => container.classList.contains('blurred'));
+      translations.forEach(element => {
+        element.classList.toggle('blurred', shouldBlur);
+      });
+      syncTranslateUiState();
+    }
+
+    function getAudioSourceById(id) {
+      return card.querySelector(`[data-audio-id="${id}"]`);
+    }
+
+    function initializeHeadwordAudioSources() {
+      card.querySelectorAll('.audio-source[data-audio-url]').forEach(source => {
+        const url = (source.dataset.audioUrl || '').trim();
+        if (!url) {
+          const targetId = source.dataset.audioId;
+          card.querySelector(`[data-audio-target="${targetId}"]`)?.remove();
+          source.remove();
+          return;
+        }
+        const audio = document.createElement('audio');
+        audio.preload = 'none';
+        audio.src = url;
+        source.appendChild(audio);
+      });
+    }
+
+    function initializeExampleTTS() {
+      if (!CONFIG.enableExampleTTS) return;
+      const domain = 'https://ms-ra-forwarder-for-ifreetime-five-steel.vercel.app/';
+      const voices = [
+        'en-US-AriaNeural', 'en-US-EmmaNeural', 'en-US-JennyNeural',
+        'en-US-ChristopherNeural', 'en-US-EricNeural', 'en-US-GuyNeural',
+        'en-US-MichelleNeural', 'en-US-SteffanNeural',
+      ];
+
+      card.querySelectorAll('.example-sentence').forEach((sentence, index) => {
+        const container = sentence.querySelector('.example-audio');
+        const example = sentence.querySelector('.example-text');
+        if (!container || !example || container.querySelector('.audio-source')) return;
+
+        const clone = example.cloneNode(true);
+        clone.querySelectorAll('.example-bracket').forEach(node => node.remove());
+        let text = clone.textContent || '';
+        text = text.replace(/\[[^\]]*\]/g, '');
+        const eqIdx = text.indexOf(' = ');
+        if (eqIdx !== -1) text = text.substring(0, eqIdx);
+        text = text.replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
+        if (!text) return;
+
+        const id = `tts-example${index + 1}-am`;
+        const description = 'American English · Synthetic speech (TTS)';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'audio-button audio-button-am tts-button';
+        button.dataset.audioTarget = id;
+        button.title = description;
+        button.setAttribute('aria-label', `Play synthetic speech for example ${index + 1}`);
+        button.innerHTML = AI_SPEAKER_SVG;
+
+        const source = document.createElement('span');
+        source.className = 'audio-source tts-source';
+        source.dataset.audioId = id;
+        const audio = document.createElement('audio');
+        audio.preload = 'none';
+        const params = new URLSearchParams({
+          speed: -4,
+          text,
+          voiceName: voices[(Date.now() + index) % voices.length],
+        });
+        audio.dataset.ttsUrl = `${domain}api/aiyue?${params}`;
+        source.__mwldSetTtsState = state => {
+          if (state === 'failed') button.dataset.ttsError = 'true';
+          else delete button.dataset.ttsError;
+          button.setAttribute('aria-busy', String(state === 'loading'));
+          button.title = description + (state === 'failed' ? ' · Service unavailable; tap to retry' : '');
+          button.setAttribute('aria-label', state === 'failed' ? button.title :
+            `Play synthetic speech for example ${index + 1}`);
+        };
+        source.appendChild(audio);
+        container.append(button, source);
+      });
+    }
+
+    function initializePronunciationPreferences() {
+      if (!CONFIG.showPronunciation) {
+        card.querySelectorAll(
+          '[data-pronunciation="am"], .pronunciation-audio .audio-button-am, .pronunciation-audio [data-audio-id$="-am"]'
+        ).forEach(node => node.remove());
+      }
+
+      card.querySelectorAll('.example-audio').forEach(container => {
+        if (!container.querySelector('.audio-button')) {
+          container.remove();
+        }
+      });
+
+      const wrapper = card.querySelector('.pronunciation-wrapper');
+      if (!wrapper) return;
+      const section = wrapper.querySelector('.pronunciation-audio');
+      const list = wrapper.querySelector('.pronunciation-list');
+      const groups = section.querySelectorAll('.pronunciation-group');
+      if (groups.length === 0) {
+        if (list) list.remove();
+        if (!translateButton || translateButton.hidden) {
+          wrapper.remove();
+        } else {
+          section.classList.add('is-controls-only');
+        }
+      }
+    }
+
+    function wrapPhoneticVariants() {
+      card.querySelectorAll('.pronunciation-audio .phonetics').forEach(phonetics => {
+        const walker = document.createTreeWalker(phonetics, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+          const matches = Array.from(node.data.matchAll(/\/[^/]+\/[,;]?/g));
+          if (matches.length < 2) return;
+          const fragment = document.createDocumentFragment();
+          let offset = 0;
+          matches.forEach(match => {
+            fragment.append(node.data.slice(offset, match.index));
+            if (match[0].length <= 16) {
+              const variant = document.createElement('span');
+              variant.className = 'phonetic-variant';
+              variant.textContent = match[0];
+              fragment.appendChild(variant);
+            } else {
+              fragment.append(match[0]);
+            }
+            offset = match.index + match[0].length;
+          });
+          fragment.append(node.data.slice(offset));
+          node.replaceWith(fragment);
+        });
+      });
+    }
+
+    function playHtmlAudio(audio, requestId, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        let timer = null;
+        const finish = error => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          audio.removeEventListener('error', onError);
+          if (cancelPendingPlayback === cancel) cancelPendingPlayback = null;
+          if (error) {
+            audio.pause();
+            if (timeoutMs) {
+              audio.removeAttribute('src');
+              audio.load();
+            }
+            reject(error);
+          } else {
+            resolve();
+          }
+        };
+        const cancel = () => finish(new DOMException('Playback cancelled', 'AbortError'));
+        const onError = () => finish(audio.error || new Error('Audio loading failed'));
+        cancelPendingPlayback = cancel;
+        audio.addEventListener('error', onError);
+        if (timeoutMs) {
+          timer = setTimeout(() => finish(new DOMException('TTS loading timed out', 'TimeoutError')), timeoutMs);
+        }
+        try {
+          Promise.resolve(audio.play()).then(() => {
+            if (!card.isConnected || requestId !== playbackRequestId) cancel();
+            else finish();
+          }, finish);
+        } catch (error) {
+          finish(error);
+        }
+      });
+    }
+
+    function waitForTtsRetry(requestId) {
+      return new Promise(resolve => {
+        const finish = ready => {
+          clearTimeout(timer);
+          if (cancelPendingPlayback === cancel) cancelPendingPlayback = null;
+          resolve(ready);
+        };
+        const cancel = () => finish(false);
+        const timer = setTimeout(() => finish(card.isConnected && requestId === playbackRequestId), TTS_RETRY_DELAY_MS);
+        cancelPendingPlayback = cancel;
+      });
+    }
+
+    async function playFromHiddenSource(source, requestId) {
+      if (requestId === undefined) {
+        runtime.cancelPlayback();
+        requestId = playbackRequestId;
+      }
+      if (!source) return 'failed';
+      if (!card.isConnected || requestId !== playbackRequestId) return 'cancelled';
+
+      const audio = source.querySelector('audio');
+      if (!audio) return 'failed';
+
+      card.querySelectorAll('audio').forEach(other => {
+        if (!other.paused) other.pause();
+      });
+      activeAudio = audio;
+      const tts = source.classList.contains('tts-source');
+      if (tts) {
+        activeTtsSource = source;
+        source.__mwldSetTtsState('loading');
+      }
+      const maxAttempts = tts ? TTS_MAX_ATTEMPTS : 1;
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        try {
+          if (tts && audio.getAttribute('src') !== audio.dataset.ttsUrl) audio.src = audio.dataset.ttsUrl;
+          try { audio.currentTime = 0; } catch (_) {}
+          await playHtmlAudio(audio, requestId, tts ? TTS_TIMEOUT_MS : 0);
+          if (!card.isConnected || requestId !== playbackRequestId) return 'cancelled';
+          if (tts) {
+            source.__mwldSetTtsState('idle');
+            activeTtsSource = null;
+          }
+          return 'started';
+        } catch (error) {
+          if (!card.isConnected || requestId !== playbackRequestId) return 'cancelled';
+          console.warn('HTML audio playback failed', error);
+          if (tts && attempt + 1 < maxAttempts && error.name !== 'NotAllowedError') {
+            if (!await waitForTtsRetry(requestId)) return 'cancelled';
+          } else {
+            break;
+          }
+        }
+      }
+
+      if (!card.isConnected || requestId !== playbackRequestId) return 'cancelled';
+      if (tts) {
+        source.__mwldSetTtsState('failed');
+        activeTtsSource = null;
+      }
+      return 'failed';
+    }
+
+    async function autoplayHeadword() {
+      if (!card.isConnected || autoplayHandled || autoplayPending || !CONFIG.forceHeadwordAutoplay) {
+        return;
+      }
+
+      const source = getAudioSourceById('headword-am');
+      if (!source) return;
+
+      autoplayPending = true;
+      runtime.cancelPlayback();
+      const requestId = playbackRequestId;
+      try {
+        const result = await playFromHiddenSource(source, requestId);
+        if (!card.isConnected || requestId !== playbackRequestId || result === 'cancelled') return;
+        if (result === 'started') {
+          autoplayHandled = true;
+        }
+      } finally {
+        autoplayPending = false;
+      }
+    }
+
+    function initializeAudioButtons() {
+      card.querySelectorAll('[data-audio-target]').forEach(button => {
+        button.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          autoplayHandled = true;
+          const targetId = button.getAttribute('data-audio-target');
+          playFromHiddenSource(getAudioSourceById(targetId));
+        });
+      });
+    }
+
+    function bindGlobalKeydown() {
+      if (runtime.keydownHandler) {
+        document.removeEventListener('keydown', runtime.keydownHandler);
+        runtime.keydownHandler = null;
+      }
+
+      const shortcut = getTranslationShortcut().toLowerCase();
+      if (!shortcut || !translations.length) return;
+
+      runtime.keydownHandler = function(event) {
+        if (!card.isConnected || !translations.length || event.defaultPrevented || event.repeat ||
+            event.ctrlKey || event.metaKey || event.altKey || event.isComposing) {
+          return;
+        }
+        if (event.target instanceof Element &&
+            (event.target.isContentEditable || event.target.closest('input, textarea, select'))) {
+          return;
+        }
+        if (event.key.toLowerCase() === shortcut) {
+          toggleAllTranslations(event);
+        }
+      };
+
+      document.addEventListener('keydown', runtime.keydownHandler);
+    }
+
+    function registerPlaybackHook() {
+      if (typeof onShownHook === 'undefined') {
+        autoplayHeadword();
+        return;
+      }
+
+      if (runtime.onShownHandler) {
+        const existingIndex = onShownHook.indexOf(runtime.onShownHandler);
+        if (existingIndex !== -1) {
+          onShownHook.splice(existingIndex, 1);
+        }
+      }
+      runtime.onShownHandler = () => { autoplayHeadword(); };
+      onShownHook.push(runtime.onShownHandler);
+    }
+
+    renderPriorityBadge();
+    updateSearchButtonUrl();
+    persistFonts();
+    initializeDefinitionMeta();
+    initializeMoreExamples();
+    card.querySelectorAll('.example-sentence').forEach(formatExampleItem);
+    initializeHeadwordAudioSources();
+    removeEmptyContainers();
+    initializeTranslations();
+    syncTranslateUiState();
+    initializeExampleTTS();
+    initializePronunciationPreferences();
+    wrapPhoneticVariants();
+    initializeAudioButtons();
+    if (translateButton) translateButton.addEventListener('click', toggleAllTranslations);
+    bindGlobalKeydown();
+    registerPlaybackHook();
+  })();
 </script>

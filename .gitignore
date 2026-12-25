@@ -8,3 +8,6 @@ requirements.txt
 /__pycache__
 /mwld
 /assets
+/test
+/README-Ankiweb.md
+
